@@ -1,0 +1,8 @@
+API work-items 1 default baseline / patched [(12, 22.5), (10, 19.7)] same JSON
+API work-items 10 default baseline / patched [(30, 38.38), (10, 25.84)] same JSON
+API work-items 100 default baseline / patched [(210, 118.98), (10, 29.34)] same JSON
+API work-items 100 id,name baseline / patched [(10, 38.07), (8, 23.9)] same JSON
+API intake-issues 1 default baseline / patched [(14, 14.04), (12, 12.94)] same JSON
+API intake-issues 10 default baseline / patched [(50, 36.32), (12, 13.09)] same JSON
+API intake-issues 100 default baseline / patched [(410, 270.33), (12, 32.32)] same JSON
+API intake-issues 100 id,inbox baseline / patched [(110, 64.71), (10, 10.96)] same JSON

@@ -1,0 +1,48 @@
+WORKITEM_BENCH {"db": "postgresql", "rows": 1, "variant": "baseline", "sql": 5, "median_ms": 18.0124, "samples": 10, "json_equal": true}
+WORKITEM_BENCH {"db": "postgresql", "rows": 1, "variant": "remove_unused", "sql": 3, "median_ms": 14.3885, "samples": 10, "json_equal": true}
+WORKITEM_BENCH {"db": "postgresql", "rows": 1, "variant": "full_links", "sql": 3, "median_ms": 15.2575, "samples": 10, "json_equal": true}
+WORKITEM_BENCH {"db": "postgresql", "rows": 1, "variant": "candidate", "sql": 3, "median_ms": 15.1696, "samples": 10, "json_equal": true}
+WORKITEM_BENCH {"db": "postgresql", "rows": 10, "variant": "baseline", "sql": 23, "median_ms": 33.1031, "samples": 10, "json_equal": true}
+WORKITEM_BENCH {"db": "postgresql", "rows": 10, "variant": "remove_unused", "sql": 21, "median_ms": 27.873, "samples": 10, "json_equal": true}
+WORKITEM_BENCH {"db": "postgresql", "rows": 10, "variant": "full_links", "sql": 3, "median_ms": 16.7963, "samples": 10, "json_equal": true}
+WORKITEM_BENCH {"db": "postgresql", "rows": 10, "variant": "candidate", "sql": 3, "median_ms": 16.4414, "samples": 10, "json_equal": true}
+WORKITEM_BENCH {"db": "postgresql", "rows": 100, "variant": "baseline", "sql": 203, "median_ms": 160.5641, "samples": 10, "json_equal": true}
+WORKITEM_BENCH {"db": "postgresql", "rows": 100, "variant": "remove_unused", "sql": 201, "median_ms": 137.7256, "samples": 10, "json_equal": true}
+WORKITEM_BENCH {"db": "postgresql", "rows": 100, "variant": "full_links", "sql": 3, "median_ms": 34.5279, "samples": 10, "json_equal": true}
+WORKITEM_BENCH {"db": "postgresql", "rows": 100, "variant": "candidate", "sql": 3, "median_ms": 32.6279, "samples": 10, "json_equal": true}
+Page n=1 baseline statements=6 json_bytes=499
+Page n=1 defer statements=6 json_bytes=499
+Page n=1 trim statements=4 json_bytes=499
+Page n=1 baseline median_ms=22.147 n_runs=9
+Page n=1 defer median_ms=21.151 n_runs=9
+Page n=1 trim median_ms=13.957 n_runs=9
+PageVersion n=1 baseline statements=3 json_bytes=362
+PageVersion n=1 defer statements=3 json_bytes=362
+PageVersion n=1 baseline median_ms=6.172 n_runs=9
+PageVersion n=1 defer median_ms=5.970 n_runs=9
+.Page n=10 baseline statements=6 json_bytes=4981
+Page n=10 defer statements=6 json_bytes=4981
+Page n=10 trim statements=4 json_bytes=4981
+Page n=10 baseline median_ms=27.743 n_runs=9
+Page n=10 defer median_ms=23.035 n_runs=9
+Page n=10 trim median_ms=14.567 n_runs=9
+PageVersion n=10 baseline statements=3 json_bytes=3611
+PageVersion n=10 defer statements=3 json_bytes=3611
+PageVersion n=10 baseline median_ms=8.713 n_runs=9
+PageVersion n=10 defer median_ms=7.006 n_runs=9
+.Page n=100 baseline statements=6 json_bytes=49801
+Page n=100 defer statements=6 json_bytes=49801
+Page n=100 trim statements=4 json_bytes=49801
+Page n=100 baseline median_ms=68.368 n_runs=9
+Page n=100 defer median_ms=46.055 n_runs=9
+Page n=100 trim median_ms=20.586 n_runs=9
+PageVersion n=100 baseline statements=3 json_bytes=36101
+PageVersion n=100 defer statements=3 json_bytes=36101
+PageVersion n=100 baseline median_ms=31.047 n_runs=9
+PageVersion n=100 defer median_ms=11.922 n_runs=9
+intake default 1 {'original': (5, 8.028), 'uuid': (4, 8.137), 'state': (3, 7.883), 'patched': (3, 7.625), 'narrow': (3, 6.69)}
+intake default 10 {'original': (41, 35.203), 'uuid': (31, 27.885), 'state': (21, 22.459), 'patched': (3, 11.221), 'narrow': (3, 9.08)}
+intake default 100 {'original': (401, 261.025), 'uuid': (301, 206.142), 'state': (201, 159.471), 'patched': (3, 35.928), 'narrow': (3, 26.219)}
+intake id,inbox 1 {'original': (2, 3.592), 'patched': (1, 2.822), 'omit_joins': (1, 1.36)}
+intake id,inbox 10 {'original': (11, 7.18), 'patched': (1, 3.569), 'omit_joins': (1, 1.625)}
+intake id,inbox 100 {'original': (101, 48.336), 'patched': (1, 10.462), 'omit_joins': (1, 3.937)}

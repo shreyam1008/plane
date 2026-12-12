@@ -1,0 +1,25 @@
+Same failures on the unmodified and combined revisions
+FAILED plane/tests/contract/api/test_generic_asset_patch_scope.py::TestGenericAssetPatchScope::test_patch_does_not_unset_is_uploaded
+FAILED plane/tests/contract/api/test_generic_asset_patch_scope.py::TestGenericAssetPatchScope::test_uploader_can_confirm_own_upload
+FAILED plane/tests/contract/api/test_module_reorder.py::TestModuleReorderAPI::test_update_sort_order_changes_manual_list_order
+FAILED plane/tests/contract/app/test_static_asset_disposition_app.py::test_spaces_asset_disposition_follows_allow_list[image/png-inline-image/png]
+FAILED plane/tests/contract/app/test_static_asset_disposition_app.py::test_spaces_asset_disposition_follows_allow_list[image/svg+xml-attachment-None]
+FAILED plane/tests/contract/app/test_undecorated_action_authz_app.py::TestWorkItemByIdentifierGuestScope::test_non_member_is_refused
+
+Base, separate module then pytest-xdist
+============================== 18 passed in 5.74s ==============================
+=========== 6 failed, 2067 passed, 210 warnings in 105.41s (0:01:45) ===========
+Three changes, Docker Compose
+api-tests-1   | =========== 6 failed, 2095 passed, 210 warnings in 474.64s (0:07:54) ===========
+Base with new tests only
+========================= 10 failed, 3 passed in 4.74s =========================
+Three fixes and same tests
+============================== 13 passed in 4.22s ==============================
+Work item selection
+============================== 19 passed in 6.25s ==============================
+Page selection
+============================= 56 passed in 15.44s ==============================
+Intake selection
+======================== 14 passed, 2 warnings in 5.28s ========================
+Pagination compatibility
+============================= 118 passed in 9.98s ==============================
