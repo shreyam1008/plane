@@ -2,15 +2,17 @@
 
 Four independent changes based on [preview at 221acb4](https://github.com/makeplane/plane/commit/221acb411d57bb108a92b4c5c4dc672d6bc2d812). These numbers come from local tests with synthetic data on a shared host. They describe the fixtures below. They do not establish deployed latency or typical project sizes.
 
-| Pull request                                            | Scenario                         | SQL statements |       Median time |
-| ------------------------------------------------------- | -------------------------------- | -------------: | ----------------: |
-| [#10626](https://github.com/makeplane/plane/pull/10626) | 100 work items                   |       210 → 10 | 107.71 → 31.50 ms |
-| [#10627](https://github.com/makeplane/plane/pull/10627) | 100 Pages                        |          6 → 4 |  45.17 → 12.34 ms |
-| [#10627](https://github.com/makeplane/plane/pull/10627) | 100 versions                     |          3 → 3 |   21.37 → 6.73 ms |
-| [#10628](https://github.com/makeplane/plane/pull/10628) | 100 Intake issues                |       410 → 12 | 267.63 → 29.14 ms |
-| [#10630](https://github.com/makeplane/plane/pull/10630) | Search across 5,000 cached Pages |              — |     19.1 → 6.7 ms |
+| Pull request                                            | Scenario                                    | SQL statements |              Time |
+| ------------------------------------------------------- | ------------------------------------------- | -------------: | ----------------: |
+| [#10626](https://github.com/makeplane/plane/pull/10626) | 100 work items                              |       210 → 10 | 107.71 → 31.50 ms |
+| [#10627](https://github.com/makeplane/plane/pull/10627) | 100 Pages                                   |          6 → 4 |  45.17 → 12.34 ms |
+| [#10627](https://github.com/makeplane/plane/pull/10627) | 100 versions                                |          3 → 3 |   21.37 → 6.73 ms |
+| [#10628](https://github.com/makeplane/plane/pull/10628) | 100 Intake issues                           |       410 → 12 | 267.63 → 29.14 ms |
+| [#10630](https://github.com/makeplane/plane/pull/10630) | 5,000 Pages, median search edit             |              — |     19.1 → 6.7 ms |
+| [#10630](https://github.com/makeplane/plane/pull/10630) | 5,000 Pages, edits changing results, median |              — |    32.0 → 22.4 ms |
+| [#10630](https://github.com/makeplane/plane/pull/10630) | 5,000 Pages, all edits, p95                 |              — |    61.8 → 58.7 ms |
 
-The backend rows use Django test client GETs through rendering. The last row runs in Chrome and measures the input event through React's layout effect. [The web report](frontend/README.md) includes the benchmark, smaller fixtures, heap measurements and remaining rendering cost. The 5,000-Page p95 remained high at 58.7 ms.
+The backend rows show median Django test client GET times through rendering. The last three rows measure input events through React's layout effect in Chrome, before paint. Half the edits changed the visible results. [The web report](frontend/README.md) includes the benchmark, smaller fixtures, heap measurements and remaining rendering cost.
 
 ## Backend reproduction
 
@@ -32,15 +34,16 @@ export CASE=time10623.py
 | Script                               | Compare with base                                                                                         | Fixture                                                                                              |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | [time10623.py](backend/time10623.py) | `20ff383`                                                                                                 | 100 work items, one label on every second item and one assignee on every third item                  |
-| [time10624.py](backend/time10624.py) | `98ce84f`                                                                                                 | 100 Pages and 100 versions on one Page. Each uses 16 KiB of text for HTML and JSON plus 8 KiB binary |
-| [time10625.py](backend/time10625.py) | `4af464b`                                                                                                 | Same link distribution as work items, 100 Intake submissions                                         |
+| [time10624.py](backend/time10624.py) | `349c931`                                                                                                 | 100 Pages and 100 versions on one Page. Each uses 16 KiB of text for HTML and JSON plus 8 KiB binary |
+| [time10625.py](backend/time10625.py) | `05e30c7`                                                                                                 | Same link distribution as work items, 100 Intake submissions                                         |
 | [time9953.py](backend/time9953.py)   | [#9953](https://github.com/makeplane/plane/pull/9953) at `4f1090c`, #10626, then both applied to the base | Page of 20 from 1,000 work items, 4 KiB in each of four description representations                  |
 
 The app endpoints use Plane's authenticated user fixture. Public v1 endpoints use its API key fixture. Each case captures SQL separately, warms up twice and times nine requests. Parsing, assertions and fixture setup are outside the timed region. The script checks the status, result count and repeatability of response values within a run. Fresh fixtures across branches have different UUIDs. A separate paired experiment compared values on the same records by restoring the earlier query and serializer behavior in process.
 
 - [Request results](backend/requests.txt) include 1, 10, 100 and sparse field selections for the two public endpoints. Python 3.12.5, Django 5.2.17 and PostgreSQL 15.7. Only default and selected sparse responses are measured. Explicit expansions can still query per item.
 - [Paired comparisons](backend/paired.txt) used seven alternating samples per variant after two warm-ups. All compared JSON values matched. Page metadata and version history also matched across projections, at 49,801 and 36,101 rendered bytes respectively for 100 rows.
-- [Validation results](backend/validation.txt) show the same six failing tests in both revisions. The unchanged base ran one module with random parameter IDs separately and the rest with six pytest workers. All three backend patches together used the repository's full Docker Compose command and passed 2,095 tests. All ten new regression cases failed before the fixes. The frontend change also passed the store regression, the hardcoded string check, and all 56 forced workspace checks.
+- [Validation results](backend/validation.txt) show 2,085 passes on the base and 2,096 with the three backend patches together. Both runs had the same six failures. Both ran `test_deploy_board_identity_readonly_app.py` separately because it generates random parameter IDs, then the rest with six pytest workers. All 11 new cases failed against the base. In a separate check, removing the expansion guard raised the sparse Intake query count from one to three and failed only the new expansion case.
+- The frontend regression was run manually with Node's test runner and tsx. The hardcoded string check and all 56 forced workspace checks passed.
 
 ## Why the implementation changed
 
