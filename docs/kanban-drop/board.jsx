@@ -19,8 +19,6 @@ const names = [
   "Write release notes",
   "Prototype the search field",
   "Test the export flow",
-  "Label navigation icons",
-  "Publish the style guide",
 ];
 const root = createRoot(document.getElementById("board"));
 const log = (window.log = []);
@@ -48,26 +46,26 @@ document.addEventListener(
 );
 document.addEventListener(
   "dragstart",
-  () => {
-    window.start = performance.now();
+  (e) => {
+    window.started = e.isTrusted;
   },
   { capture: true }
 );
 window.addEventListener(
   "drop",
-  () => {
-    window.drop = performance.now();
+  (e) => {
+    if (e.isTrusted) window.drop = performance.now();
   },
   { capture: true }
 );
 let items;
-function Board({ order, readOnly, disabled, sub }) {
+function Board({ order, readOnly, disabled, silent, sub, twin }) {
   const ref = useRef(null);
   const { t } = useTranslation();
   const [rev, update] = useState(0);
   const columns = {};
   const byId = (id) => items[id];
-  const lane = sub ? "high" : "null";
+  const lanes = twin ? ["high", "low"] : [sub ? "high" : "null"];
   const [store] = useState(
     () =>
       new BaseIssuesStore(
@@ -93,17 +91,19 @@ function Board({ order, readOnly, disabled, sub }) {
       Object.keys(items).filter((id) => byId(id).state_id === state.id),
       order
     );
-    columns[state.id] = sub ? { [lane]: ids } : ids;
+    columns[state.id] = sub
+      ? Object.fromEntries(lanes.map((lane) => [lane, ids.filter((id) => byId(id).priority === lane)]))
+      : ids;
   }
   runInAction(() => {
     store.groupedIssueIds = columns;
   });
-  const updateIssue = async (project, id, data) => {
+  const updateIssue = async (_project, id, data) => {
     log.push({ id, data });
     items = { ...items, [id]: { ...items[id], ...data } };
     update(rev + 1);
   };
-  const getGroupIssueCount = (id) => getIssueIds(id, lane).length;
+  const getGroupIssueCount = (id, lane) => getIssueIds(id, lane)?.length ?? 0;
   window.hooks = {
     issue: { getIssueById: byId },
     issues: {
@@ -128,45 +128,51 @@ function Board({ order, readOnly, disabled, sub }) {
           {t(ISSUE_ORDER_BY_OPTIONS.find((x) => x.key === order).titleTranslationKey)}
         </span>
       </div>
-      <KanBan
-        orderBy={order}
-        group_by="state"
-        sub_group_by={sub ? "priority" : null}
-        sub_group_id={lane}
-        issuesMap={items}
-        groupedIssueIds={columns}
-        getGroupIssueCount={getGroupIssueCount}
-        canEditProperties={() => !readOnly}
-        updateIssue={updateIssue}
-        quickActions={() => null}
-        displayProperties={{ key: true }}
-        isDropDisabled={disabled}
-        dropErrorMessage={disabled ? "Move blocked" : undefined}
-        scrollableContainerRef={ref}
-        handleOnDrop={handleOnDrop}
-        collapsedGroups={{ group_by: [], sub_group_by: [] }}
-        handleCollapsedGroups={() => {}}
-        loadMoreIssues={() => {}}
-        disableIssueCreation
-      />
+      {lanes.map((lane) => (
+        <KanBan
+          key={lane}
+          orderBy={order}
+          group_by="state"
+          sub_group_by={sub ? "priority" : null}
+          sub_group_id={lane}
+          issuesMap={items}
+          groupedIssueIds={columns}
+          getGroupIssueCount={(id) => getGroupIssueCount(id, lane)}
+          canEditProperties={() => !readOnly}
+          updateIssue={updateIssue}
+          quickActions={() => null}
+          displayProperties={{ key: true }}
+          isDropDisabled={disabled}
+          dropErrorMessage={disabled && !silent ? "Move blocked" : undefined}
+          scrollableContainerRef={ref}
+          handleOnDrop={handleOnDrop}
+          collapsedGroups={{ group_by: [], sub_group_by: [] }}
+          handleCollapsedGroups={() => {}}
+          loadMoreIssues={() => {}}
+          disableIssueCreation
+        />
+      ))}
     </div>
   );
 }
 let run = 0;
 window.setup = (opts) => {
-  const n = opts.n ?? 3;
+  const n = 3;
   document.documentElement.dataset.theme = opts.theme || "light";
   items = Object.fromEntries(
     Array.from({ length: n + 4 }, (_, i) => {
       const id = String(i + 1),
-        state_id = i < n ? "todo" : i < n + 2 ? "doing" : "done";
+        state_id = i < n || (opts.within && i < n + 2) ? "todo" : i < n + 2 ? "doing" : "done";
       return [
         id,
         {
           id,
           state_id,
-          priority: "high",
-          name: n <= 5 ? names[i] : "Task " + id,
+          priority: opts.twin && i >= n && i < n + 2 ? "low" : "high",
+          name:
+            opts.long && i === 1
+              ? "Update the color palette for all work item states in dark and high contrast themes"
+              : names[i],
           sort_order: 65535 * (i + 1),
           created_at: new Date(2025, 0, 30 - i).toISOString(),
           sequence_id: 51 - i,
@@ -177,6 +183,7 @@ window.setup = (opts) => {
   );
   log.length = 0;
   notes.length = 0;
+  window.started = false;
   window.drop = undefined;
   window.layout = null;
   marker.hidden = true;
@@ -188,10 +195,11 @@ window.read = () => ({
   ),
   writes: log,
   notes,
+  started: window.started,
   drop: !!window.drop,
   layout: window.layout,
   overlay: document.querySelector("[id^=todo__] > div.absolute:not(.hidden)")?.innerText?.trim()?.slice(0, 120),
   indicators: Array.from(document.getElementsByClassName("bg-accent-primary"), (e) => e.getBoundingClientRect().top),
   pointer: marker.hidden ? null : parseFloat(marker.style.top),
-  scroll: document.querySelector("[id^=todo__]")?.scrollTop,
+  tops: Array.from(document.querySelectorAll('[id^="issue-"] a'), (e) => e.getBoundingClientRect().top),
 });

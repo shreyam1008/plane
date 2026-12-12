@@ -1,0 +1,4 @@
+{"ref":"221acb411d57bb108a92b4c5c4dc672d6bc2d812","chrome":"159.0.8154.58","react":"19.2.8","sources":35,"classes":2436}
+{"name":"adjacent-down","trials":30,"passed":0,"max_shift_px":0,"commits":30,"p50_ms":1.4,"p95_ms":1.6}
+{"name":"top-up","trials":30,"passed":30,"max_shift_px":0,"commits":30,"p50_ms":1.3,"p95_ms":2}
+{"name":"switch","trials":30,"passed":0,"max_shift_px":0,"commits":30,"p50_ms":1.2,"p95_ms":1.4}
