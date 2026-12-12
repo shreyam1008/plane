@@ -10,21 +10,26 @@ Base, separate module then pytest-xdist
 ============================== 18 passed in 5.74s ==============================
 =========== 6 failed, 2067 passed, 210 warnings in 105.41s (0:01:45) ===========
 Three changes, separate module then pytest-xdist
-============================== 18 passed in 6.10s ==============================
-=========== 6 failed, 2078 passed, 210 warnings in 116.28s (0:01:56) ===========
+============================== 18 passed in 5.95s ==============================
+=========== 6 failed, 2078 passed, 210 warnings in 109.69s (0:01:49) ===========
 Base with new tests only
-========================= 11 failed, 3 passed in 5.42s =========================
+========================= 11 failed, 3 passed in 5.19s =========================
 Three fixes and same tests
-============================== 14 passed in 5.44s ==============================
+============================== 14 passed in 4.39s ==============================
 Same tests with "elif not self.expand" replaced by "else" in Intake (deliberate regression)
 E   Failed: Expected to perform 1 queries but 3 were done (add -v option to show queries)
 FAILED plane/tests/unit/views/test_intake_issue_list.py::test_intake_list_queries[id,inbox,project-project-1]
 ========================= 1 failed, 13 passed in 4.94s =========================
-Work item selection (20ff383)
-============================= 36 passed in 14.18s ==============================
+Both work item paths ordered by descending label creation time (deliberate regression)
+FAILED plane/tests/unit/serializers/test_issue_serializer_api.py::TestIssueListRelations::test_list_queries_and_ids[-3]
+FAILED plane/tests/unit/serializers/test_issue_serializer_api.py::TestIssueListRelations::test_list_queries_and_ids[id,labels-2]
+FAILED plane/tests/unit/serializers/test_issue_serializer_api.py::TestIssueListRelations::test_mixed_expansion
+========================= 3 failed, 5 passed in 2.89s ==========================
+Work item selection (06d7247)
+============================= 36 passed in 14.28s ==============================
 Page selection (349c931)
 ============================= 56 passed in 14.78s ==============================
 Intake selection (05e30c7)
 ======================= 28 passed, 2 warnings in 10.81s ========================
 Pagination compatibility
-============================= 118 passed in 9.98s ==============================
+============================= 118 passed in 10.03s =============================
