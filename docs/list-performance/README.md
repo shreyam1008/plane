@@ -14,15 +14,19 @@ The backend rows use Django test client GETs through rendering. The last row run
 
 ## Backend reproduction
 
-Use a local Plane development checkout prepared per [CONTRIBUTING.md](../../CONTRIBUTING.md). Keep this evidence directory available outside the checkout when comparing revisions. From the repository root, set `EVIDENCE` to the absolute path of that directory. Run on the base and then on the indicated revision. The following example uses the work item fixture. Use the same command with the other scripts in the table. Use a fresh test stack for each run to avoid sharing the test client's rate limit.
+Use a local Plane development checkout prepared per [CONTRIBUTING.md](../../CONTRIBUTING.md). Keep this evidence directory available outside the checkout when comparing revisions. You can export just the scripts and results with `git archive list-performance-benchmarks:docs/list-performance | tar -x -C "$EVIDENCE"` into an empty directory. From the repository root, set `EVIDENCE` to the absolute path of that directory. Run on the base and then on the indicated revision. The following example uses the work item fixture. Use the same command with the other scripts in the table. Use a fresh test stack for each run to avoid sharing the test client's rate limit.
 
 ```sh
 export COMPOSE_PROJECT_NAME=plane_list_measurements
 export CASE=time10623.py
-docker compose -f docker-compose-test.yml run --rm --build \
-  -v "$EVIDENCE/backend/$CASE:/code/plane/tests/bench_list.py:ro" \
-  api-tests pytest -qs plane/tests/bench_list.py
-docker compose -f docker-compose-test.yml down -v
+(
+  set -eu
+  target=apps/api/plane/tests/bench_list.py
+  test ! -e "$target"
+  cp "$EVIDENCE/backend/$CASE" "$target"
+  trap 'rm -f -- "$target" && docker compose -f docker-compose-test.yml down -v' EXIT
+  docker compose -f docker-compose-test.yml run --rm --build api-tests pytest -qs plane/tests/bench_list.py
+)
 ```
 
 | Script                               | Compare with base                                                                                         | Fixture                                                                                              |
