@@ -1,0 +1,24 @@
+{"ref":"221acb411d57bb108a92b4c5c4dc672d6bc2d812","chrome":"159.0.8154.58","react":"19.2.8","sources":35,"classes":2433}
+{"name":"adjacent-down","from":1,"to":2,"edge":"bottom","edgeShown":"top","pointer":80,"warn":0,"rows":["123","45","67"],"writes":1,"payload":{"id":"1","project_id":"p","sort_order":98302.5},"layout_ms":3.9}
+{"name":"last-down","from":1,"to":3,"edge":"bottom","edgeShown":"top","pointer":80,"warn":0,"rows":["213","45","67"],"writes":1,"payload":{"id":"1","project_id":"p","sort_order":163837.5},"layout_ms":3.6}
+{"name":"top-up","from":3,"to":1,"edge":"top","edgeShown":"top","pointer":19,"warn":0,"rows":["312","45","67"],"writes":1,"payload":{"id":"3","project_id":"p","sort_order":0},"layout_ms":2.1}
+{"name":"middle-up","from":3,"to":2,"edge":"top","edgeShown":"top","pointer":19,"warn":0,"rows":["132","45","67"],"writes":1,"payload":{"id":"3","project_id":"p","sort_order":98302.5},"layout_ms":2}
+{"name":"middle-down","from":1,"to":3,"edge":"top","edgeShown":"top","pointer":19,"warn":0,"rows":["213","45","67"],"writes":1,"payload":{"id":"1","project_id":"p","sort_order":163837.5},"layout_ms":2.4}
+{"name":"sibling-up","from":3,"to":1,"edge":"bottom","edgeShown":"top","pointer":80,"warn":0,"rows":["312","45","67"],"writes":1,"payload":{"id":"3","project_id":"p","sort_order":0},"layout_ms":1.7}
+{"name":"above-next","from":1,"to":2,"edge":"top","edgeShown":"top","pointer":19,"warn":0,"rows":["123","45","67"],"writes":1,"payload":{"id":"1","project_id":"p","sort_order":98302.5},"layout_ms":1.4}
+{"name":"below-previous","from":2,"to":1,"edge":"bottom","edgeShown":"top","pointer":80,"warn":0,"rows":["213","45","67"],"writes":1,"payload":{"id":"2","project_id":"p","sort_order":0},"layout_ms":1.4}
+{"name":"source","from":1,"to":1,"edge":"self","edgeShown":"","pointer":54,"warn":0,"rows":["231","45","67"],"writes":1,"payload":{"id":"1","project_id":"p","sort_order":262140},"layout_ms":2.7}
+{"name":"gap-1","from":3,"to":1,"edge":1,"edgeShown":"","pointer":101,"warn":0,"rows":["123","45","67"],"writes":1,"payload":{"id":"3","project_id":"p","sort_order":262140},"layout_ms":1.7}
+{"name":"gap-4","from":3,"to":1,"edge":4,"edgeShown":"","pointer":105,"warn":0,"rows":["123","45","67"],"writes":1,"payload":{"id":"3","project_id":"p","sort_order":262140},"layout_ms":1.2}
+{"name":"gap-7","from":3,"to":1,"edge":7,"edgeShown":"","pointer":109,"warn":0,"rows":["123","45","67"],"writes":1,"payload":{"id":"3","project_id":"p","sort_order":262140},"layout_ms":1.5}
+{"name":"gap-9","from":3,"to":1,"edge":9,"edgeShown":"","pointer":112,"warn":0,"rows":["123","45","67"],"writes":1,"payload":{"id":"3","project_id":"p","sort_order":262140},"layout_ms":1.9}
+{"name":"last-gap","from":1,"to":3,"edge":5,"edgeShown":"","pointer":106,"warn":0,"rows":["231","45","67"],"writes":1,"payload":{"id":"1","project_id":"p","sort_order":262140},"layout_ms":2.8}
+{"name":"tail","from":1,"to":3,"edge":"tail","edgeShown":"","pointer":133,"warn":0,"rows":["231","45","67"],"writes":1,"payload":{"id":"1","project_id":"p","sort_order":262140},"layout_ms":2.9}
+{"name":"automatic","from":3,"to":1,"edge":"top","edgeShown":"","pointer":19,"warn":0,"overlay":"This layout is ordered by Last created.\nDrop here to move the work item","rows":["123","45","67"],"writes":1,"payload":{"id":"3","project_id":"p","sort_order":0},"layout_ms":1.3}
+{"name":"cross-auto","from":3,"to":4,"edge":"top","edgeShown":"","pointer":19,"warn":0,"rows":["12","345","67"],"writes":1,"payload":{"id":"3","project_id":"p","sort_order":196605,"state_id":"doing"},"layout_ms":2.1}
+{"name":"cross-top","from":3,"to":4,"edge":"top","edgeShown":"top","pointer":19,"warn":0,"rows":["12","345","67"],"writes":1,"payload":{"id":"3","project_id":"p","sort_order":196605,"state_id":"doing"},"layout_ms":2.1}
+{"name":"cross-bottom","from":3,"to":4,"edge":"bottom","edgeShown":"top","pointer":80,"warn":0,"rows":["12","345","67"],"writes":1,"payload":{"id":"3","project_id":"p","sort_order":196605,"state_id":"doing"},"layout_ms":2.2}
+{"name":"disabled","from":3,"to":1,"edge":"top","edgeShown":"","pointer":19,"warn":1,"overlay":"Move blocked","rows":["123","45","67"],"writes":0,"layout_ms":null}
+{"name":"read-only","from":3,"to":1,"edge":"top","edgeShown":"","pointer":-168,"warn":1,"rows":["123","45","67"],"writes":0,"layout_ms":null}
+{"name":"swimlanes","from":1,"to":2,"edge":"bottom","edgeShown":"top","pointer":79,"warn":0,"rows":["123","45","67"],"writes":1,"payload":{"id":"1","project_id":"p","sort_order":98302.5},"layout_ms":0.9}
+{"name":"dark","from":1,"to":2,"edge":"bottom","edgeShown":"top","pointer":80,"warn":0,"rows":["123","45","67"],"writes":1,"payload":{"id":"1","project_id":"p","sort_order":98302.5},"layout_ms":1.4}
